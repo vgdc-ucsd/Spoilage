@@ -66,6 +66,7 @@ public class DialoguePlayer : MonoBehaviour
             bubble.transform.SetParent(_dialogueSpawnpoint);
             bubble.transform.localScale = Vector3.one;
             bubble.SetText(line);
+            bubble.transform.localPosition = new Vector2(bubble.GetSize().x, 0f);
             bubble.FadeIn(FADE_TIME);
             _bubbles.AddFirst(bubble);
 
@@ -74,22 +75,7 @@ public class DialoguePlayer : MonoBehaviour
                 _bubbles.Last.Value.FadeOut(FADE_TIME);
             }
 
-            while (Time.time - startTime < BUBBLE_TIME)
-            {    
-                int i = 0;
-                float bubbleHeight = 0;
-
-                foreach (DialogueBubble b in _bubbles)
-                {
-                    if (b == null) continue;
-                    Vector2 size = b.GetSize(); 
-                    b.transform.localPosition = new Vector2(size.x, bubbleHeight);
-                    bubbleHeight += size.y + BUBBLE_SPACING;
-                    i++;
-                }
-
-                yield return null;
-            }
+            yield return SlideBubbles(0f, BUBBLE_TIME);
             
             if (_bubbles.Count > MAX_VISIBLE_LINES)
             {
@@ -103,35 +89,55 @@ public class DialoguePlayer : MonoBehaviour
             }
         }
 
-        // Fade out remaining bubbles
-        float baseBubbleHeight = 0;
-        while (_bubbles.Count > 0)
-        {   
-            int i = 0;
-            float bubbleHeight = 0;
-            foreach (DialogueBubble b in _bubbles)
-            {
-                if (b == null) continue;
-                Vector2 size = b.GetSize();
-
-                if (i == 0)
-                {
-                    baseBubbleHeight += size.y + BUBBLE_SPACING;
-                }
-
-                b.transform.localPosition = new Vector2(size.x, bubbleHeight) + new Vector2(0f, baseBubbleHeight);
-                bubbleHeight += size.y + BUBBLE_SPACING;
-                i++;
-            }
-
-            if (_bubbles.Last != null && _bubbles.Last.Value != null)
-            {
-                _bubbles.Last.Value.FadeOut(FADE_TIME);
-            }
-            _bubbles.RemoveLast();
-            yield return new WaitForSeconds(MAX_BUBBLE_WAIT_SECONDS / 4.0f);
+        foreach (DialogueBubble b in _bubbles)
+        {
+            if (b == null) continue;
+            b.FadeOut(FADE_TIME);
         }
+        _bubbles.Clear();
+        yield return new WaitForSeconds(FADE_TIME);
 
         ClearDialogue();
+    }
+
+    private IEnumerator SlideBubbles(float baseHeight, float duration)
+    {
+        List<DialogueBubble> bubbles = new List<DialogueBubble>();
+        List<Vector2> starts = new List<Vector2>();
+        List<Vector2> targets = new List<Vector2>();
+
+        float bubbleHeight = baseHeight;
+        foreach (DialogueBubble b in _bubbles)
+        {
+            if (b == null) continue;
+            Vector2 size = b.GetSize();
+            bubbles.Add(b);
+            starts.Add(b.transform.localPosition);
+            targets.Add(new Vector2(size.x, bubbleHeight));
+            bubbleHeight += size.y + BUBBLE_SPACING;
+        }
+
+        yield return BasicAnimations.Interpolate
+        (
+            null,
+            (t) =>
+            {
+                float ease = BasicAnimations.EaseOut(Mathf.Clamp01(t));
+                for (int i = 0; i < bubbles.Count; i++)
+                {
+                    if (bubbles[i] == null) continue;
+                    bubbles[i].transform.localPosition = Vector2.LerpUnclamped(starts[i], targets[i], ease);
+                }
+            },
+            () =>
+            {
+                for (int i = 0; i < bubbles.Count; i++)
+                {
+                    if (bubbles[i] == null) continue;
+                    bubbles[i].transform.localPosition = targets[i];
+                }
+            },
+            duration
+        );
     }
 }
