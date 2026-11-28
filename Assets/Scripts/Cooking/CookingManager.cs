@@ -74,7 +74,7 @@ public class CookingManager : Singleton<CookingManager>
             AudioManager.Instance.PlaySFX("OrderBellComplete");
             if (orders.Count == 0)
             {
-                customer.EnablePatienceTimer(false);
+                customer.MarkServed();
                 SaveManager.Instance.Player.Reputation += 1;
                 SaveManager.Instance.Player.DayData.Streak++;
                 float streakRewardMult = HandleStreakRewardMult();
@@ -109,7 +109,7 @@ public class CookingManager : Singleton<CookingManager>
         }
         else
         {
-            customer.EnablePatienceTimer(false);
+            customer.MarkServed();
             SaveManager.Instance.Player.Reputation -= 1;
             SaveManager.Instance.Player.DayData.Streak = 0;
 
@@ -147,7 +147,7 @@ public class CookingManager : Singleton<CookingManager>
     {
         AudioManager.Instance.PlaySFX("RefuseButton");
         Customer customer = CustomerLineManager.Instance.CurrentCustomer;
-        customer.EnablePatienceTimer(false);
+        customer.MarkServed();
         SaveManager.Instance.Player.Reputation -= 1;
         SaveManager.Instance.Player.DayData.Streak = 0;
         DialogueManager.Instance.PlayDialogue(
@@ -211,7 +211,7 @@ public class CookingManager : Singleton<CookingManager>
 
         if (foodMatch != null)
         {
-            customer.EnablePatienceTimer(false);
+            customer.MarkServed();
             SaveManager.Instance.Player.Reputation += 1;
             SaveManager.Instance.Player.DayData.Streak++;
             float streakRewardMult = HandleStreakRewardMult();
@@ -245,7 +245,7 @@ public class CookingManager : Singleton<CookingManager>
         }
         else
         {
-            customer.EnablePatienceTimer(false);
+            customer.MarkServed();
             SaveManager.Instance.Player.Reputation -= 1;
             SaveManager.Instance.Player.DayData.Streak = 0;
 

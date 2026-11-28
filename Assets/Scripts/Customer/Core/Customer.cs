@@ -14,6 +14,7 @@ public class Customer : MonoBehaviour
     private CustomerDialogue _dialogue;
     private float _patience;
     private bool _timerActive;
+    private bool _served;
     private bool _playedPatienceHalf;
     private bool _playedPatienceAlmostDone;
     private bool _playedPatienceEnd;
@@ -233,8 +234,16 @@ public class Customer : MonoBehaviour
         _dialogue = dialogue;
     }
 
+    public void MarkServed()
+    {
+        _served = true;
+        EnablePatienceTimer(false);
+    }
+
     public void EnablePatienceTimer(bool active)
     {
+        if (active && _served) return;
+
         float maxPatience = HandleMaxPatienceUpgrade();
         if (active)
         {
