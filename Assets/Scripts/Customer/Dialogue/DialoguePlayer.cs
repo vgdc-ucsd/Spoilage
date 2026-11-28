@@ -7,7 +7,7 @@ using UnityEngine.InputSystem;
 public class DialoguePlayer : MonoBehaviour
 {
     private const int MAX_VISIBLE_LINES = 3;
-    private const float MAX_BUBBLE_WAIT_SECONDS = 3.0f;
+    private const float MAX_BUBBLE_WAIT_SECONDS = 4.0f;
     private const float FADE_TIME = MAX_BUBBLE_WAIT_SECONDS / 5.0f;
     private const float BUBBLE_TIME = MAX_BUBBLE_WAIT_SECONDS / 10.0f;
     private const float BUBBLE_SPACING = 0f;
