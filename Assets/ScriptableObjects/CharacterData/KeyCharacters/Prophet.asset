@@ -13,27 +13,35 @@ MonoBehaviour:
   m_Name: Prophet
   m_EditorClassIdentifier: Assembly-CSharp::CustomerData
   sprites:
-  - {fileID: 21300000, guid: 83e2ac4aa1e04bd448ce0b12e6b71e34, type: 3}
-  - {fileID: 21300000, guid: 7398dc244e90a82438f5fee0c1e6cc99, type: 3}
-  - {fileID: -4830887477242965177, guid: 45283de11c74d2640b7144468086f02f, type: 3}
-  - {fileID: 21300000, guid: 662087ab6ab77384097983889a921536, type: 3}
+  - {fileID: 21300000, guid: 1c68e3b2886f56e408eb5741726f6557, type: 3}
+  - {fileID: 21300000, guid: f8f093ed460d45646b8faef4efab7673, type: 3}
+  - {fileID: -7768787703028142581, guid: c011a651ffae51247833e7df7748f429, type: 3}
+  - {fileID: -5182283029444647917, guid: c011a651ffae51247833e7df7748f429, type: 3}
   - {fileID: 0}
   - {fileID: 0}
-  - {fileID: 21300000, guid: 5debf8829fcc3b640af567659b939f38, type: 3}
-  - {fileID: 3247682649943745288, guid: ff4857f9ed0d2674aab01fbc4d92eed8, type: 3}
+  - {fileID: 5620206803735645019, guid: 9a04e03a0ae36884b92e5154859898d0, type: 3}
+  - {fileID: -7747235297751992955, guid: 9a04e03a0ae36884b92e5154859898d0, type: 3}
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
-  - {fileID: 21300000, guid: 041321d5838d5224ab4bb9260e3186a5, type: 3}
-  - {fileID: 21300000, guid: a9fff3f28e3c42f4d845f4ae33720ea5, type: 3}
-  - {fileID: 21300000, guid: 36ad3db25fc6dee4ba7a03cbaf337386, type: 3}
+  - {fileID: 21300000, guid: 59dd0ab6573aae442bbab20bcc6791d3, type: 3}
+  - {fileID: 21300000, guid: 01b87d916c7d52f4a8a5846a8ea3123a, type: 3}
+  - {fileID: 21300000, guid: 02f1bfce01d2ba448813147600c91f34, type: 3}
   - {fileID: 0}
   - {fileID: 0}
   faceOffset: {x: 0, y: 0, z: 0}
-  eyeOffset: {x: 0, y: 0, z: 0}
+  eyesOffset: {x: 0, y: 0, z: 0}
+  mouthOffset: {x: 0, y: 0, z: 0}
   spoilage: 0
-  spoilageSymtomp: {fileID: 0}
+  spoilageSymptom: {fileID: 0}
   patience: 0
   orders: []
-  id: Warlord
+  id: Prophet
   tier: 1
+  keyMusicEvent:
+    Guid:
+      Data1: 2097933688
+      Data2: 1178490703
+      Data3: -1560756057
+      Data4: -83141315
+    Path: event:/KeyCharacterMusic/Prophet
