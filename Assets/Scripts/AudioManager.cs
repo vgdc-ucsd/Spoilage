@@ -33,6 +33,13 @@ public class AudioManager : Singleton<AudioManager>
     private Dictionary<string, MusicEntry> musicMap;
     private EventInstance currentMusicInstance;
 
+    /// <summary>
+    /// Theme of the key/semikey character currently at the counter, if any.
+    /// While valid, it temporarily replaces <see cref="currentMusicInstance"/>.
+    /// </summary>
+    private EventInstance characterMusicInstance;
+    private FMOD.GUID characterMusicGuid;
+
     private FMOD.Studio.Bus masterBus;
 
     public float currentVolume { get; private set; } = 0.5f;
@@ -93,6 +100,12 @@ public class AudioManager : Singleton<AudioManager>
                 musicEntry.eventInstance.release();
             }
         }
+
+        if (characterMusicInstance.isValid())
+        {
+            characterMusicInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+            characterMusicInstance.release();
+        }
     }
 
     public void PlaySFX(string id)
@@ -141,6 +154,9 @@ public class AudioManager : Singleton<AudioManager>
             Debug.LogError($"Key {id} is not a valid music entry");
             return;
         }
+
+        StopCharacterMusicInstance();
+
         MusicEntry entry = musicMap[id];
         if (!entry.eventInstance.isValid())
         {
@@ -155,6 +171,42 @@ public class AudioManager : Singleton<AudioManager>
         // Debug.Log("Played music: " + id);
     }
 
+    public void PlayCharacterMusic(EventReference eventReference)
+    {
+        if (eventReference.IsNull) return;
+
+        if (characterMusicInstance.isValid() && characterMusicGuid.Equals(eventReference.Guid)) return;
+
+        StopCharacterMusicInstance();
+        if (currentMusicInstance.isValid())
+        {
+            currentMusicInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+        }
+
+        characterMusicInstance = RuntimeManager.CreateInstance(eventReference);
+        characterMusicGuid = eventReference.Guid;
+        characterMusicInstance.start();
+    }
+
+    public void ReturnToNormalMusic()
+    {
+        if (!characterMusicInstance.isValid()) return;
+
+        StopCharacterMusicInstance();
+        if (currentMusicInstance.isValid())
+        {
+            currentMusicInstance.start();
+        }
+    }
+
+    private void StopCharacterMusicInstance()
+    {
+        if (!characterMusicInstance.isValid()) return;
+
+        characterMusicInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+        characterMusicInstance.release();
+        characterMusicInstance.clearHandle();
+    }
 
     // https://qa.fmod.com/t/get-a-bus-list-from-a-bank/19434
     private FMOD.Studio.Bus[] myBuses = new FMOD.Studio.Bus[12];
@@ -186,7 +238,4 @@ public class AudioManager : Singleton<AudioManager>
             }
         }
     }
-   
-   
-    
 }

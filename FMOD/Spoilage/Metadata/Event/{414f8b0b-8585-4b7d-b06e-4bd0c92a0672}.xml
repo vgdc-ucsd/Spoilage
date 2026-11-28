@@ -72,6 +72,9 @@
 		<property name="volume">
 			<value>-6.5</value>
 		</property>
+		<relationship name="modulators">
+			<destination>{cd2d07a2-ffb5-4da2-afec-40f2c40959f3}</destination>
+		</relationship>
 		<relationship name="effectChain">
 			<destination>{5d7ff7ca-7ce4-4a29-b466-7a094cd66763}</destination>
 		</relationship>
@@ -120,6 +123,17 @@
 		<relationship name="markerTrack">
 			<destination>{f4d5d5a9-0c7e-4eb3-925e-423ea1ee1ed8}</destination>
 		</relationship>
+	</object>
+	<object class="ADSRModulator" id="{cd2d07a2-ffb5-4da2-afec-40f2c40959f3}">
+		<property name="nameOfPropertyBeingModulated">
+			<value>volume</value>
+		</property>
+		<property name="initialValue">
+			<value>-80</value>
+		</property>
+		<property name="finalValue">
+			<value>-80</value>
+		</property>
 	</object>
 	<object class="MixerBusEffectChain" id="{5d7ff7ca-7ce4-4a29-b466-7a094cd66763}">
 		<relationship name="effects">
