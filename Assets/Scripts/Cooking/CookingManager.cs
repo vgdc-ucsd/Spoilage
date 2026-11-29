@@ -77,8 +77,11 @@ public class CookingManager : Singleton<CookingManager>
                 customer.MarkServed();
                 SaveManager.Instance.Player.Reputation += 1;
                 SaveManager.Instance.Player.DayData.Streak++;
+                
                 float streakRewardMult = HandleStreakRewardMult();
+                float customerTip = HandleTipReward(customer.customerData.patience);
                 SaveManager.Instance.Player.DayData.Profits += Mathf.FloorToInt(foodMatch.reward * (1 + food.QualityPercent) * streakRewardMult);
+                
                 SaveManager.Instance.Player.DayData.CustomersServed++;
 
                 if (itemMatch != null)
@@ -277,5 +280,15 @@ public class CookingManager : Singleton<CookingManager>
 
         _platingTile.Remove(food);
         food.Destroy();
+    }
+
+    private float HandleTipReward(float patience)
+    {
+        if (ProgressionManager.Instance.Purchased.Contains(UpgradeID.TipYouWaiter))
+        {
+            return patience * 10f; // 10f is temporary. We could [SerializeField] _maxCustomerTipAmount to adjust the tip amount
+        }
+
+        return 0f;
     }
 }

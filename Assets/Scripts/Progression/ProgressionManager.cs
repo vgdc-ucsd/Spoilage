@@ -25,6 +25,24 @@ public class ProgressionManager : Singleton<ProgressionManager>
     public List<InteractionsNode> Interactions => _interactionTimelines;
     public List<Recipe> RecipesUnlocked => _recipesUnlocked;
 
+    [SerializeField] private Upgrade _debugUpgrade;
+    [SerializeField] private bool _debugAdd;
+
+    public void DebugAddToPurchasedUpgrades()
+    {
+        if (_debugUpgrade != null)
+            Purchased.Add(_debugUpgrade.UpgradeID);
+    }
+
+    void Update()
+    {
+        if (_debugAdd)
+        {
+            _debugAdd = false;
+            DebugAddToPurchasedUpgrades();
+        }
+    }
+
     public void Init(PlayerData player, bool newPlayer)
     {
         if (newPlayer)
@@ -134,6 +152,13 @@ public class ProgressionManager : Singleton<ProgressionManager>
             {
                 Unlock(upgrade.UpgradeID);
             }
+        }
+
+        // Handle temporary upgrades (ensure they don't persists between days)
+        foreach (var upgrade in Purchased)
+        {
+            if (Upgrades[upgrade].Temporary)
+                Purchased.Remove(upgrade);
         }
 
         _radioTimeline = (RadioNode) _radioTimeline?.Advance(day);
