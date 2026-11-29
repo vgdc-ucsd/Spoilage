@@ -7,7 +7,7 @@ public class AutomaticStation : Station
     private float _timer = 0f;
     private AutomaticStationUI _ui;
     private const float BASE_COOK_TIME = 5f;
-    private Food _lastCookedFood;
+    private IngredientData _lastCookedData;
     private int _repeatRecipeStreak;
     private int _differentRecipeStreak;
     private float _lastUsedTime; // Holds the time which the station was last used. This is important for the 'HotterGrill' upgrade
@@ -23,6 +23,7 @@ public class AutomaticStation : Station
     {
         if (_ingredients.Count == 0 || _slop) return;
         if (_overcook && !Data.Overcook) return;
+        if (_overcook && _cookedFood != null && _cookedFood.IsOvercooked) return;
 
         _timer += dt;
         
@@ -44,7 +45,7 @@ public class AutomaticStation : Station
                 Cook(HandleQualityUpgrades());
                 PlayStationSFX(StationSound.Done);
                 
-                if (_cookedFood == _lastCookedFood)
+                if (_cookedFood.Data == _lastCookedData)
                 {
                     _repeatRecipeStreak++;
                     _differentRecipeStreak = 0;                    
@@ -55,7 +56,7 @@ public class AutomaticStation : Station
                     _differentRecipeStreak = Mathf.Clamp(_differentRecipeStreak + 1, 0, 4);
                 }
 
-                _lastCookedFood = _cookedFood;
+                _lastCookedData = _cookedFood.Data;
                 _lastUsedTime = Time.time;
                 _overcook = true;
                 _timer = 0f;
@@ -68,7 +69,10 @@ public class AutomaticStation : Station
             }
             else
             {
-                // Overcook TODO
+                _cookedFood.SetOvercooked(true);
+                _ui.SetTimer(1f, true);
+                _ui.ShowTimer(false);
+                return;
             }
         }
 
@@ -157,8 +161,8 @@ public class AutomaticStation : Station
             case StationCategory.CuttingBoard:
                 if (ProgressionManager.Instance.Purchased.Contains(UpgradeID.CuttingBoardSpeed))
                 {
-                    if (CookingManager.Instance.Process(_ingredients, this, 0f) == _lastCookedFood)
-                        return BASE_COOK_TIME * (1f - (_repeatRecipeStreak * 0.1f));
+                    if (IsRepeatRecipe())
+                        return BASE_COOK_TIME * Mathf.Max(0.5f, 1f - (_repeatRecipeStreak * 0.1f));
                 }
                 break;
             default:
@@ -168,6 +172,12 @@ public class AutomaticStation : Station
         return BASE_COOK_TIME;
     }
 
+    private bool IsRepeatRecipe()
+    {
+        return _lastCookedData != null
+            && RecipeManager.Instance.LookupResult(_ingredients, this) == _lastCookedData;
+    }
+
     private float HandleQualityUpgrades()
     {
         switch (Data.StationCategory)
@@ -175,7 +185,7 @@ public class AutomaticStation : Station
             case StationCategory.Grill:
                 if (ProgressionManager.Instance.Purchased.Contains(UpgradeID.GrillQuality))
                 {
-                    if (CookingManager.Instance.Process(_ingredients, this, 0f) == _lastCookedFood) // if currently cooking food is same as last cooked food
+                    if (IsRepeatRecipe())
                         return 5f * _repeatRecipeStreak;
                 }
                 break;
@@ -189,7 +199,7 @@ public class AutomaticStation : Station
                 {
                     foreach (Food ingredient in _ingredients)
                     {
-                        ingredient.QualityPercent += 0.5f;
+                        ingredient.QualityPercent += 50f;
                     }
                 }
                 break;

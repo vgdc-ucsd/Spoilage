@@ -54,6 +54,7 @@ public class Food : Placeable
     {
         _ui = ui;
         _ui.SetFood(this);
+        _ui.SetBurnt(IsOvercooked);
         if (IsSpoiled) _ui.Spoil();
     }
 
@@ -82,8 +83,11 @@ public class Food : Placeable
 
     public void SetOvercooked(bool state)
     {
+        if (IsOvercooked == state) return;
+
         IsOvercooked = state;
-        QualityPercent -= CONSTANT_QUALITY_OVERCOOKED_DEDUCTION;
+        QualityPercent += state ? -CONSTANT_QUALITY_OVERCOOKED_DEDUCTION : CONSTANT_QUALITY_OVERCOOKED_DEDUCTION;
+        _ui?.SetBurnt(state);
     }
 
     public void Spoil(float dt)

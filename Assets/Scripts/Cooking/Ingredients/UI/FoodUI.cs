@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 
 public class FoodUI : PlaceableUI
@@ -8,6 +8,7 @@ public class FoodUI : PlaceableUI
     [SerializeField] private Image _plate;
     private Food _food;
     private bool _plated;
+    private Material _burntMaterialInstance;
 
     private static readonly int s_burntProperty = Shader.PropertyToID("_Boolean");
 
@@ -31,7 +32,18 @@ public class FoodUI : PlaceableUI
 
     public void SetBurnt(bool isBurnt)
     {
-        _overcookMaterial.SetInt(s_burntProperty, isBurnt ? 1 : 0);
+        if (_burntMaterialInstance == null)
+        {
+            _burntMaterialInstance = new Material(_overcookMaterial);
+            _image.material = _burntMaterialInstance;
+        }
+
+        _burntMaterialInstance.SetFloat(s_burntProperty, isBurnt ? 1f : 0f);
+    }
+
+    private void OnDestroy()
+    {
+        if (_burntMaterialInstance != null) Destroy(_burntMaterialInstance);
     }
 
     public void ShowTimer(bool show)

@@ -37,6 +37,11 @@ public class CookingManager : Singleton<CookingManager>
         return slop;
     }
 
+    private float QualityRewardMult(Food food)
+    {
+        return Mathf.Max(0f, 1f + food.QualityPercent / 100f);
+    }
+
     public bool IsSlop(Food food)
     {
         return food.Data == _slopData;
@@ -80,7 +85,7 @@ public class CookingManager : Singleton<CookingManager>
                 
                 float streakRewardMult = HandleStreakRewardMult();
                 float customerTip = HandleTipReward(customer.customerData.patience);
-                SaveManager.Instance.Player.DayData.Profits += Mathf.FloorToInt(foodMatch.reward * (1 + food.QualityPercent) * streakRewardMult);
+                SaveManager.Instance.Player.DayData.Profits += Mathf.FloorToInt(foodMatch.reward * QualityRewardMult(food) * streakRewardMult);
                 
                 SaveManager.Instance.Player.DayData.CustomersServed++;
 
@@ -218,7 +223,7 @@ public class CookingManager : Singleton<CookingManager>
             SaveManager.Instance.Player.Reputation += 1;
             SaveManager.Instance.Player.DayData.Streak++;
             float streakRewardMult = HandleStreakRewardMult();
-            SaveManager.Instance.Player.DayData.Profits += Mathf.FloorToInt(foodMatch.reward * (1 + food.QualityPercent) * streakRewardMult);
+            SaveManager.Instance.Player.DayData.Profits += Mathf.FloorToInt(foodMatch.reward * QualityRewardMult(food) * streakRewardMult);
             SaveManager.Instance.Player.DayData.CustomersServed++;
 
             if (itemMatch != null)
