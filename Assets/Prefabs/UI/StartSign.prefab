@@ -150,3 +150,6 @@ MonoBehaviour:
   - {fileID: 21300000, guid: c26ae613146987349bf1079e238e4843, type: 3}
   - {fileID: 21300000, guid: d3ef2af12e1968d48b3cffca1e0b612b, type: 3}
   _flipSignAnimTime: 0.25
+  _swayAngle: 4
+  _swayPeriod: 4
+  _swayFadeTime: 0
