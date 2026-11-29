@@ -11,7 +11,6 @@ public class AutomaticStation : Station
     private int _repeatRecipeStreak;
     private int _differentRecipeStreak;
     private float _lastUsedTime; // Holds the time which the station was last used. This is important for the 'HotterGrill' upgrade
-    private float _currQualityBonus = 0f;
 
     public AutomaticStation(StationData data, AutomaticStationUI ui)
     {
@@ -23,13 +22,13 @@ public class AutomaticStation : Station
     public override void Process(float dt)
     {
         if (_ingredients.Count == 0 || _slop) return;
+        if (_overcook && !Data.Overcook) return;
 
         _timer += dt;
         
         float cookTime = HandleCookingSpeedUpgrades();
-        _currQualityBonus += HandleQualityUpgrades();
 
-        if (_timer < cookTime)
+        if (_timer < cookTime && !_overcook)
         {
             if (SaveManager.Instance.Player.DayData.RemainingInstantStationUses > 0)
             {
@@ -42,7 +41,7 @@ public class AutomaticStation : Station
         {
             if (!_overcook)
             {    
-                Cook(_currQualityBonus);
+                Cook(HandleQualityUpgrades());
                 PlayStationSFX(StationSound.Done);
                 
                 if (_cookedFood == _lastCookedFood)
@@ -60,6 +59,12 @@ public class AutomaticStation : Station
                 _lastUsedTime = Time.time;
                 _overcook = true;
                 _timer = 0f;
+
+                if (!Data.Overcook)
+                {
+                    _ui.ShowTimer(false);
+                    return;
+                }
             }
             else
             {

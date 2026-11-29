@@ -85,8 +85,6 @@ public class ManualStation : Station
             float maxBonusQuality = HandleQualityUpgrades();
             float averageFreshness = GetAverageIngredientFreshness();
 
-            Debug.Log(maxBonusQuality * averageFreshness);
-
             if (_clickCountdown == 0) Cook(maxBonusQuality * averageFreshness);
         }
     }

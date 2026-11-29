@@ -5,7 +5,6 @@ public class LeaveShopButton : MonoBehaviour
     public void Click()
     {
         AudioManager.Instance.PlaySFX("ButtonClick");
-        SaveManager.Instance.SaveToNew();
         
         if (ProgressionManager.Instance.Purchased.Contains(UpgradeID.CookingInstant))
         {
@@ -16,8 +15,8 @@ public class LeaveShopButton : MonoBehaviour
         {
             if (SaveManager.Instance.Player.KitchenStations.Contains("Cutting Board"))
             {
-                SaveManager.Instance.Player.KitchenStations.Remove("Cutting Board");
-                SaveManager.Instance.Player.KitchenStations.Add("Slicer");
+                int index = SaveManager.Instance.Player.KitchenStations.IndexOf("Cutting Board");
+                SaveManager.Instance.Player.KitchenStations[index] = "Slicer";
             }
         }
 
@@ -25,11 +24,12 @@ public class LeaveShopButton : MonoBehaviour
         {
             if (SaveManager.Instance.Player.KitchenStations.Contains("Blender"))
             {
-                SaveManager.Instance.Player.KitchenStations.Remove("Blender");
-                SaveManager.Instance.Player.KitchenStations.Add("Food Processor");
+                int index = SaveManager.Instance.Player.KitchenStations.IndexOf("Blender");
+                SaveManager.Instance.Player.KitchenStations[index] = "Food Processor";
             }
         }
 
+        SaveManager.Instance.SaveToNew();
         GameManager.Instance.Load(GameScene.COOKING);
     }
 }
