@@ -86,7 +86,7 @@ public class CustomerLineManager : Singleton<CustomerLineManager>
             else
             {   
                 Conversation conversation = _middleCustomers.Dequeue();
-                customerData = conversation.Customer;
+                customerData = Instantiate(conversation.Customer);
                 dialogue = DialogueManager.Instance.LoadCustomerDialogue(conversation.ConversationJson);
 
                 if (customerData.id == "TutorialSpoiled")
