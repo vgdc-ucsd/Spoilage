@@ -22,7 +22,7 @@ public class Food : Placeable
 
     private const float CONSTANT_QUALITY_SEASONING_BONUS = 10f;
     private const float CONSTANT_QUALITY_OVERCOOKED_DEDUCTION = 20f;
-    private const float BASE_SPOIL_TIME = 15f;
+    private const float BASE_SPOIL_TIME = 12f;
 
     public Food(IngredientData data)
     {
