@@ -40,8 +40,19 @@ public class CustomerLineManager : Singleton<CustomerLineManager>
 
     public void ItemTaken()
     {
-        if (_timeOfDay != TimeOfDay.Middle) Advance();
-        else _customer.EnablePatienceTimer(true);
+        WaitForOrderOrAdvance();
+    }
+
+    private void WaitForOrderOrAdvance()
+    {
+        if (_timeOfDay == TimeOfDay.Middle && _customer.customerData.orders.Count > 0)
+        {
+            _customer.EnablePatienceTimer(true);
+        }
+        else
+        {
+            Advance();
+        }
     }
 
     public void Advance(bool refused = false)
@@ -94,6 +105,11 @@ public class CustomerLineManager : Singleton<CustomerLineManager>
                     CustomerData random = CustomerManager.Instance.GenerateCustomerData();
                     customerData.sprites = random.sprites;
                     customerData.faceOffset = random.faceOffset;
+                    CustomerOrderDatabase.Instance.GenerateCustomerOrder(customerData);
+                }
+
+                if (customerData.orders.Count == 0 && DialogueManager.Instance.ExpectsDish(dialogue))
+                {
                     CustomerOrderDatabase.Instance.GenerateCustomerOrder(customerData);
                 }
             }
@@ -155,11 +171,7 @@ public class CustomerLineManager : Singleton<CustomerLineManager>
                 () => {
                     List<DialogueItemData> items = _customer.GivesItem();
                     if (items != null && items.Count > 0) ItemManager.Instance.GiveItems(items);
-                    else
-                    {   
-                        if (_timeOfDay != TimeOfDay.Middle) Advance();
-                        else _customer.EnablePatienceTimer(true);
-                    }
+                    else WaitForOrderOrAdvance();
                 }
             )
         );

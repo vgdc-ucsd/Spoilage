@@ -6,6 +6,9 @@ using UnityEngine;
 
 public class DialogueManager : Singleton<DialogueManager>
 {
+    private const string DISH_TOKEN = "[DISH]";
+    private const string DISH_REQUEST = "I'll have a [DISH].";
+
     [SerializeField] private DialoguePlayer _dialoguePlayer;
     [SerializeField] private DialogueRegistry _dialogueFiles;
 
@@ -17,12 +20,14 @@ public class DialogueManager : Singleton<DialogueManager>
     public CustomerDialogue LoadCustomerDialogue(string filePath)
     {
         TextAsset dialogueFile = Resources.Load<TextAsset>(filePath);
-        return JsonUtility.FromJson<CustomerDialogue>(dialogueFile.text);
+        return LoadCustomerDialogue(dialogueFile);
     }
 
     public CustomerDialogue LoadCustomerDialogue(TextAsset dialogueFile)
     {
-        return JsonUtility.FromJson<CustomerDialogue>(dialogueFile.text);
+        CustomerDialogue dialogue = JsonUtility.FromJson<CustomerDialogue>(dialogueFile.text);
+        InsertDishRequest(dialogue);
+        return dialogue;
     }
 
     public CustomerDialogue SelectGeneralDialogue(CustomerData data)
@@ -54,14 +59,31 @@ public class DialogueManager : Singleton<DialogueManager>
         }
 
         DialogueEntry entry = entries[UnityEngine.Random.Range(0, entries.Count)];
-        CustomerDialogue dialogue = JsonUtility.FromJson<CustomerDialogue>(entry.DialogueFile.text);
+        return LoadCustomerDialogue(entry.DialogueFile);
+    }
 
-        return dialogue;
+    public bool ExpectsDish(CustomerDialogue dialogue)
+    {
+        return dialogue != null && (HasAnyLine(dialogue.Success) || HasAnyLine(dialogue.Fail));
+    }
+
+    private void InsertDishRequest(CustomerDialogue dialogue)
+    {
+        if (dialogue == null || dialogue.Intro == null) return;
+        if (!ExpectsDish(dialogue)) return;
+        if (dialogue.Intro.Any(line => line != null && line.Contains(DISH_TOKEN))) return;
+
+        dialogue.Intro.Add(DISH_REQUEST);
+    }
+
+    private static bool HasAnyLine(List<string> lines)
+    {
+        return lines != null && lines.Any(line => !string.IsNullOrWhiteSpace(line));
     }
 
     private List<string> InsertDishName(List<string> lines, CustomerData data)
     {
-        if (data.orders.Count == 0) return lines;
+        if (data.orders.Count == 0) return lines.Where(line => line != DISH_REQUEST).ToList();
 
         return lines.Select(
             line => Regex.Replace(line, @"\[DISH\]", data.orders[0].name)
