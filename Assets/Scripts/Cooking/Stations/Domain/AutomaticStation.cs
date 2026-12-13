@@ -7,9 +7,10 @@ public class AutomaticStation : Station
     private float _timer = 0f;
     private AutomaticStationUI _ui;
     private const float BASE_COOK_TIME = 5f;
-    private Food _lastCookedFood;
+    private IngredientData _lastCookedData;
+    private int _repeatRecipeStreak;
+    private int _differentRecipeStreak;
     private float _lastUsedTime; // Holds the time which the station was last used. This is important for the 'HotterGrill' upgrade
-    private float _currQualityBonus = 0f;
 
     public AutomaticStation(StationData data, AutomaticStationUI ui)
     {
@@ -21,13 +22,14 @@ public class AutomaticStation : Station
     public override void Process(float dt)
     {
         if (_ingredients.Count == 0 || _slop) return;
+        if (_overcook && !Data.Overcook) return;
+        if (_overcook && _cookedFood != null && _cookedFood.IsOvercooked) return;
 
         _timer += dt;
         
         float cookTime = HandleCookingSpeedUpgrades();
-        _currQualityBonus += HandleQualityUpgrades();
 
-        if (_timer < cookTime)
+        if (_timer < cookTime && !_overcook)
         {
             if (SaveManager.Instance.Player.DayData.RemainingInstantStationUses > 0)
             {
@@ -40,16 +42,37 @@ public class AutomaticStation : Station
         {
             if (!_overcook)
             {    
-                Cook(_currQualityBonus);
+                Cook(HandleQualityUpgrades());
                 PlayStationSFX(StationSound.Done);
-                _lastCookedFood = _cookedFood;
+                
+                if (_cookedFood.Data == _lastCookedData)
+                {
+                    _repeatRecipeStreak++;
+                    _differentRecipeStreak = 0;                    
+                }
+                else
+                {
+                    _repeatRecipeStreak = 0;
+                    _differentRecipeStreak = Mathf.Clamp(_differentRecipeStreak + 1, 0, 4);
+                }
+
+                _lastCookedData = _cookedFood.Data;
                 _lastUsedTime = Time.time;
                 _overcook = true;
                 _timer = 0f;
+
+                if (!Data.Overcook)
+                {
+                    _ui.ShowTimer(false);
+                    return;
+                }
             }
             else
             {
-                // Overcook TODO
+                _cookedFood.SetOvercooked(true);
+                _ui.SetTimer(1f, true);
+                _ui.ShowTimer(false);
+                return;
             }
         }
 
@@ -127,14 +150,32 @@ public class AutomaticStation : Station
                     return BASE_COOK_TIME * 0.75f;
                 break;
             case StationCategory.Oven:
+                cookTime = BASE_COOK_TIME;
                 if (ProgressionManager.Instance.Purchased.Contains(UpgradeID.OvenSpeed))
-                    return BASE_COOK_TIME * 0.75f;
+                    cookTime *= 0.75f;
+
+                if (ProgressionManager.Instance.Purchased.Contains(UpgradeID.Preheat))
+                    cookTime *= 0.75f;
+
+                return cookTime;
+            case StationCategory.CuttingBoard:
+                if (ProgressionManager.Instance.Purchased.Contains(UpgradeID.CuttingBoardSpeed))
+                {
+                    if (IsRepeatRecipe())
+                        return BASE_COOK_TIME * Mathf.Max(0.5f, 1f - (_repeatRecipeStreak * 0.1f));
+                }
                 break;
             default:
                 break;
         }
 
         return BASE_COOK_TIME;
+    }
+
+    private bool IsRepeatRecipe()
+    {
+        return _lastCookedData != null
+            && RecipeManager.Instance.LookupResult(_ingredients, this) == _lastCookedData;
     }
 
     private float HandleQualityUpgrades()
@@ -144,8 +185,22 @@ public class AutomaticStation : Station
             case StationCategory.Grill:
                 if (ProgressionManager.Instance.Purchased.Contains(UpgradeID.GrillQuality))
                 {
-                    if (CookingManager.Instance.Process(_ingredients, this, 0f) == _lastCookedFood) // if currently cooking food is same as last cooked food
-                        return 5f;
+                    if (IsRepeatRecipe())
+                        return 5f * _repeatRecipeStreak;
+                }
+                break;
+            case StationCategory.Pot:
+                if (ProgressionManager.Instance.Purchased.Contains(UpgradeID.PotQuality))
+                {
+                    return 10f * (_differentRecipeStreak / 4f);
+                }
+
+                if (ProgressionManager.Instance.Purchased.Contains(UpgradeID.PotQuality2))
+                {
+                    foreach (Food ingredient in _ingredients)
+                    {
+                        ingredient.QualityPercent += 50f;
+                    }
                 }
                 break;
             default:

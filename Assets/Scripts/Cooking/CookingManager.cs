@@ -37,6 +37,11 @@ public class CookingManager : Singleton<CookingManager>
         return slop;
     }
 
+    private float QualityRewardMult(Food food)
+    {
+        return Mathf.Max(0f, 1f + food.QualityPercent / 100f);
+    }
+
     public bool IsSlop(Food food)
     {
         return food.Data == _slopData;
@@ -57,7 +62,13 @@ public class CookingManager : Singleton<CookingManager>
         Item item = _platingTile.Item;
 
         List<Recipe> orders = customer.customerData.orders;
-        Recipe foodMatch = orders.Find(order => order.name == food.Data.Name);
+        Recipe foodMatch = orders.Find(
+            order => string.Equals(
+                order.name.Trim(), 
+                food.Data.Name.Trim(), 
+                System.StringComparison.OrdinalIgnoreCase
+            )
+        );
         DialogueItemData itemMatch = item != null ? customer.WantsItem(item.Data.ID) : null;
 
         if (customer.customerData.id == "Warlord")
@@ -74,11 +85,14 @@ public class CookingManager : Singleton<CookingManager>
             AudioManager.Instance.PlaySFX("OrderBellComplete");
             if (orders.Count == 0)
             {
-                customer.EnablePatienceTimer(false);
+                customer.MarkServed();
                 SaveManager.Instance.Player.Reputation += 1;
                 SaveManager.Instance.Player.DayData.Streak++;
+                
                 float streakRewardMult = HandleStreakRewardMult();
-                SaveManager.Instance.Player.DayData.Profits += Mathf.FloorToInt(foodMatch.reward * (1 + food.QualityPercent) * streakRewardMult);
+                float customerTip = HandleTipReward(customer.customerData.patience);
+                SaveManager.Instance.Player.DayData.Profits += Mathf.FloorToInt(foodMatch.reward * QualityRewardMult(food) * streakRewardMult);
+                
                 SaveManager.Instance.Player.DayData.CustomersServed++;
 
                 if (itemMatch != null)
@@ -109,7 +123,7 @@ public class CookingManager : Singleton<CookingManager>
         }
         else
         {
-            customer.EnablePatienceTimer(false);
+            customer.MarkServed();
             SaveManager.Instance.Player.Reputation -= 1;
             SaveManager.Instance.Player.DayData.Streak = 0;
 
@@ -147,7 +161,7 @@ public class CookingManager : Singleton<CookingManager>
     {
         AudioManager.Instance.PlaySFX("RefuseButton");
         Customer customer = CustomerLineManager.Instance.CurrentCustomer;
-        customer.EnablePatienceTimer(false);
+        customer.MarkServed();
         SaveManager.Instance.Player.Reputation -= 1;
         SaveManager.Instance.Player.DayData.Streak = 0;
         DialogueManager.Instance.PlayDialogue(
@@ -211,11 +225,11 @@ public class CookingManager : Singleton<CookingManager>
 
         if (foodMatch != null)
         {
-            customer.EnablePatienceTimer(false);
+            customer.MarkServed();
             SaveManager.Instance.Player.Reputation += 1;
             SaveManager.Instance.Player.DayData.Streak++;
             float streakRewardMult = HandleStreakRewardMult();
-            SaveManager.Instance.Player.DayData.Profits += Mathf.FloorToInt(foodMatch.reward * (1 + food.QualityPercent) * streakRewardMult);
+            SaveManager.Instance.Player.DayData.Profits += Mathf.FloorToInt(foodMatch.reward * QualityRewardMult(food) * streakRewardMult);
             SaveManager.Instance.Player.DayData.CustomersServed++;
 
             if (itemMatch != null)
@@ -245,7 +259,7 @@ public class CookingManager : Singleton<CookingManager>
         }
         else
         {
-            customer.EnablePatienceTimer(false);
+            customer.MarkServed();
             SaveManager.Instance.Player.Reputation -= 1;
             SaveManager.Instance.Player.DayData.Streak = 0;
 
@@ -277,5 +291,15 @@ public class CookingManager : Singleton<CookingManager>
 
         _platingTile.Remove(food);
         food.Destroy();
+    }
+
+    private float HandleTipReward(float patience)
+    {
+        if (ProgressionManager.Instance.Purchased.Contains(UpgradeID.TipYouWaiter))
+        {
+            return patience * 10f; // 10f is temporary. We could [SerializeField] _maxCustomerTipAmount to adjust the tip amount
+        }
+
+        return 0f;
     }
 }

@@ -30,6 +30,8 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   faceOffset: {x: 0, y: 0, z: 0}
+  eyesOffset: {x: 0, y: 0, z: 0}
+  mouthOffset: {x: 0, y: 0, z: 0}
   spoilage: 0
   spoilageSymptom: {fileID: 0}
   patience: 0
@@ -38,8 +40,8 @@ MonoBehaviour:
   tier: 2
   keyMusicEvent:
     Guid:
-      Data1: 0
-      Data2: 0
-      Data3: 0
-      Data4: 0
-    Path: 
+      Data1: -431459447
+      Data2: 1219481685
+      Data3: -1591884629
+      Data4: 1306811323
+    Path: event:/SemiKeyCharacterMusic/Ratcatcher

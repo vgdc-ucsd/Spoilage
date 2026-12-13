@@ -42,8 +42,8 @@ public class DragAndDropManager : Singleton<DragAndDropManager>
 
     public void EndDrag()
     {
-        AudioManager.Instance.PlaySFX("Place");
         if (_selectedTile == null) return;
+        AudioManager.Instance.PlaySFX("Place");
         
         if (_hoveredTiles.Count == 0) 
         {

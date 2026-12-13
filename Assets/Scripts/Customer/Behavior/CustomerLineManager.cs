@@ -60,6 +60,7 @@ public class CustomerLineManager : Singleton<CustomerLineManager>
         {
             if (_beginningCustomers.Count == 0)
             {
+                AudioManager.Instance.ReturnToNormalMusic();
                 SetupManager.Instance.StartSetupPhase();
                 return;
             }
@@ -72,6 +73,7 @@ public class CustomerLineManager : Singleton<CustomerLineManager>
         {
             if (SetupManager.Instance.TimeLimitReached)
             {
+                AudioManager.Instance.ReturnToNormalMusic();
                 SetupManager.Instance.EndCookingPhase();
                 return;
             }
@@ -84,7 +86,7 @@ public class CustomerLineManager : Singleton<CustomerLineManager>
             else
             {   
                 Conversation conversation = _middleCustomers.Dequeue();
-                customerData = conversation.Customer;
+                customerData = Instantiate(conversation.Customer);
                 dialogue = DialogueManager.Instance.LoadCustomerDialogue(conversation.ConversationJson);
 
                 if (customerData.id == "TutorialSpoiled")
@@ -100,6 +102,7 @@ public class CustomerLineManager : Singleton<CustomerLineManager>
         {
             if (_endCustomers.Count == 0)
             {
+                AudioManager.Instance.ReturnToNormalMusic();
                 SetupManager.Instance.FinishDay();
                 return;
             }
@@ -123,6 +126,10 @@ public class CustomerLineManager : Singleton<CustomerLineManager>
 
         _customer = CustomerManager.Instance.GenerateCustomer(customerData);
         _customer.SetDialogue(dialogue);
+
+        if (!customerData.keyMusicEvent.IsNull) AudioManager.Instance.PlayCharacterMusic(customerData.keyMusicEvent);
+        else AudioManager.Instance.ReturnToNormalMusic();
+
         _customer.transform.position = new Vector3(
             _entrance.position.x, 
             _customer.transform.position.y, 

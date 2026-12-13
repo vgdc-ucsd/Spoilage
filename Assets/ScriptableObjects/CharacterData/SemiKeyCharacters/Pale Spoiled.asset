@@ -30,10 +30,18 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   faceOffset: {x: 0, y: 0, z: 0}
-  eyeOffset: {x: 0, y: 0, z: 0}
+  eyesOffset: {x: 0, y: 0, z: 0}
+  mouthOffset: {x: 0, y: 0, z: 0}
   spoilage: 0
   spoilageSymptom: {fileID: 0}
   patience: 0
   orders: []
   id: Pale Spoiled
   tier: 2
+  keyMusicEvent:
+    Guid:
+      Data1: -1679025256
+      Data2: 1320942231
+      Data3: -836574034
+      Data4: 883782116
+    Path: event:/SemiKeyCharacterMusic/Horsemen

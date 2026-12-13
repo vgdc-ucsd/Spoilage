@@ -30,10 +30,18 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   faceOffset: {x: 0, y: 0, z: 0}
-  eyeOffset: {x: 0, y: 0, z: 0}
+  eyesOffset: {x: 0, y: 0, z: 0}
+  mouthOffset: {x: 0, y: 0, z: 0}
   spoilage: 0
-  spoilageSymtomp: {fileID: 0}
+  spoilageSymptom: {fileID: 0}
   patience: 0
   orders: []
   id: Nadezdha
   tier: 1
+  keyMusicEvent:
+    Guid:
+      Data1: 1000468926
+      Data2: 1231072577
+      Data3: 1856799928
+      Data4: -985744008
+    Path: event:/KeyCharacterMusic/RightHand

@@ -34,7 +34,9 @@ public class KitchenTile : ITemporalTile
             return placeable is Item;    
         }
 
-        return _current == null || (_current is Food or Station && placeable is Food && placeable != _current);
+        if (_current is Station station) return station.Accepts(placeable);
+
+        return _current == null || (_current is Food && placeable is Food && placeable != _current);
     }
     
     public void Place(Placeable placeable)

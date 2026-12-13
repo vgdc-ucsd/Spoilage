@@ -14,6 +14,7 @@ public class Customer : MonoBehaviour
     private CustomerDialogue _dialogue;
     private float _patience;
     private bool _timerActive;
+    private bool _served;
     private bool _playedPatienceHalf;
     private bool _playedPatienceAlmostDone;
     private bool _playedPatienceEnd;
@@ -117,13 +118,24 @@ public class Customer : MonoBehaviour
                 case SK_DOCTOR:
                     // if day < 21 assign customer to spoilage
                     // else load and apply special sprites
-                    if (Player.Day < 21)
+                    if (Player.Day < 21 && customerData.spoilage == CustomerData.Spoilage.UNSPOILED)
                     {
+                        ClearSymptom();
+                    }
+                    else if (Player.Day < 21)
+                    {
+                        if (customerData.spoilageSymptom == null)
+                        {
+                            customerData.spoilageSymptom = CustomerManager.GenerateSymptom();
+                        }
                         customerData.spoilageSymptom.AssignCustomer(transform.gameObject);
                         customerData.spoilageSymptom.Register();
                     } else
                     {
-                        customerData.spoilageSymptom.DeleteSymptom();
+                        if (customerData.spoilageSymptom != null)
+                        {
+                            customerData.spoilageSymptom.DeleteSymptom();
+                        }
                         customerData.spoilageSymptom = null;
 
                         customerData.spoilage = CustomerData.Spoilage.STAGE_II;
@@ -165,17 +177,35 @@ public class Customer : MonoBehaviour
 
     private void applySpoilageOnDay(int day)
     {
+        if (customerData.spoilage == CustomerData.Spoilage.UNSPOILED)
+        {
+            ClearSymptom();
+            return;
+        }
+
         if (Player.Day >= day)
         {
+            if (customerData.spoilageSymptom == null)
+            {
+                customerData.spoilageSymptom = CustomerManager.GenerateSymptom();
+            }
             customerData.spoilageSymptom.AssignCustomer(transform.gameObject);
             customerData.spoilageSymptom.Register();
             customerData.spoilage = CustomerData.Spoilage.STAGE_I;
         }
         else
         {
-            customerData.spoilageSymptom.DeleteSymptom();
-            customerData.spoilageSymptom = null;
+            ClearSymptom();
         }
+    }
+
+    private void ClearSymptom()
+    {
+        if (customerData.spoilageSymptom != null)
+        {
+            customerData.spoilageSymptom.DeleteSymptom();
+        }
+        customerData.spoilageSymptom = null;
     }
 
     public static void SetSprite(GameObject root, string path, Sprite sprite)
@@ -233,8 +263,16 @@ public class Customer : MonoBehaviour
         _dialogue = dialogue;
     }
 
+    public void MarkServed()
+    {
+        _served = true;
+        EnablePatienceTimer(false);
+    }
+
     public void EnablePatienceTimer(bool active)
     {
+        if (active && _served) return;
+
         float maxPatience = HandleMaxPatienceUpgrade();
         if (active)
         {

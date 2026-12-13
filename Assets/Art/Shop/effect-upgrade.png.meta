@@ -1,0 +1,217 @@
+fileFormatVersion: 2
+guid: f70a19a48911f0541b12441ab26f696d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8169671011806649907
+    second: Sparkles_0
+  - first:
+      213: 1899792054539023115
+    second: Sparkles_1
+  - first:
+      213: 5658517712667618684
+    second: Sparkles_2
+  - first:
+      213: 541248757636342385
+    second: Sparkles_3
+  - first:
+      213: -5459949177621275647
+    second: Sparkles_4
+  - first:
+      213: 7571910899294295488
+    second: Sparkles_5
+  - first:
+      213: -8315446359504827858
+    second: Sparkles_6
+  - first:
+      213: -464536711732764626
+    second: Sparkles_7
+  - first:
+      213: 1073627642864386288
+    second: Sparkles_8
+  - first:
+      213: -1771445224453153853
+    second: Sparkles_9
+  - first:
+      213: 7507281517343841426
+    second: Sparkles_10
+  - first:
+      213: 5653293105177726919
+    second: Sparkles_11
+  - first:
+      213: 2062810160900934072
+    second: Sparkles_12
+  - first:
+      213: 6821893273419060047
+    second: Sparkles_13
+  - first:
+      213: 2606951784547883371
+    second: Sparkles_14
+  - first:
+      213: -3063456493105340767
+    second: Sparkles_15
+  - first:
+      213: -4869357019365701372
+    second: Sparkles_16
+  - first:
+      213: -6294869783537117547
+    second: Sparkles_17
+  - first:
+      213: -2049213076321928139
+    second: Sparkles_18
+  - first:
+      213: -3065837422102938556
+    second: Sparkles_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 9
+  spritePivot: {x: 0.31929964, y: 0.4445531}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: effect-upgrade_0
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 54
+        width: 326
+        height: 486
+      alignment: 9
+      pivot: {x: 0.48857528, y: 0.4910708}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d59594275cb411b4791645b1ae8a96c7
+      internalID: 1872920309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: e630e66de6c79334180245958a7526cf
+    internalID: -1114526611
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":2.0,"y":1.0},"gridSpriteSize":{"x":400.0,"y":400.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Sparkles_0: 8169671011806649907
+      Sparkles_1: 1899792054539023115
+      effect-upgrade_0: 1872920309
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
