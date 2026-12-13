@@ -58,7 +58,7 @@ public class ProgressionManager : Singleton<ProgressionManager>
         else
         {
             _upgradeTimeline = (UpgradeNode) _upgradeDatabase.LoadFromID(player.UpgradeNode);
-            _radioTimeline = (RadioNode) _radioDatabase.LoadFromID(player.UpgradeNode);
+            _radioTimeline = (RadioNode) _radioDatabase.LoadFromID(player.RadioNode);
             _interactionTimelines = player.InteractionNodes.Select(id => (InteractionsNode) _interactionsDatabase.LoadFromID(id)).ToList();
             Unlocked = new HashSet<UpgradeID>(player.Unlocked);
             Purchased = new HashSet<UpgradeID>(player.Purchased);
@@ -155,11 +155,7 @@ public class ProgressionManager : Singleton<ProgressionManager>
         }
 
         // Handle temporary upgrades (ensure they don't persists between days)
-        foreach (var upgrade in Purchased)
-        {
-            if (Upgrades[upgrade].Temporary)
-                Purchased.Remove(upgrade);
-        }
+        Purchased.RemoveWhere(upgrade => Upgrades[upgrade].Temporary);
 
         _radioTimeline = (RadioNode) _radioTimeline?.Advance(day);
 

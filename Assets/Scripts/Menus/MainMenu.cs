@@ -18,6 +18,7 @@ public class MainMenu : MonoBehaviour
     public void ClickStartGame()
     {
         AudioManager.Instance.PlaySFX("ButtonClick");
+        SaveManager.Instance.LoadNewPlayer();
         GameManager.Instance.Load(GameScene.INTRO_CUTSCENE);
     }
 

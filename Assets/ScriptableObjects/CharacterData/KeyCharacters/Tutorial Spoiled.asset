@@ -13,23 +13,23 @@ MonoBehaviour:
   m_Name: Tutorial Spoiled
   m_EditorClassIdentifier: Assembly-CSharp::CustomerData
   sprites:
-  - {fileID: 21300000, guid: 0bdf4d9b76927584bbe58dba9a6cfd53, type: 3}
-  - {fileID: 21300000, guid: 2defafe1d9209b440abccadcd4a3f2e8, type: 3}
+  - {fileID: 21300000, guid: cfe67498fcc55be49b531fa30e5fadc3, type: 3}
+  - {fileID: 21300000, guid: e88cc2235f054c947ab51bfc4079c79f, type: 3}
   - {fileID: 6749307805030818989, guid: 903966436e2719b4a86784fe8aae9d37, type: 3}
   - {fileID: 21300000, guid: 5a035e9a0f5e4a04ab7d4003c795d177, type: 3}
   - {fileID: -1430853503766625828, guid: 8404416ec0d86f444958822cddf41649, type: 3}
   - {fileID: 6357216775648713224, guid: 2c2cecc6199346445b78e5fc65973931, type: 3}
-  - {fileID: 21300000, guid: c1b976ef3e9ae544eaec86955fc8d223, type: 3}
-  - {fileID: -8069138848779059012, guid: 3ff5f2b052eb5ec4ea42a8df2be46bb3, type: 3}
-  - {fileID: 7043577780420454745, guid: e5d4207ff7e951c4591547aea857da4f, type: 3}
-  - {fileID: 4242332305119102922, guid: cce75821151af2b44bf771077517b040, type: 3}
-  - {fileID: -167996877746876092, guid: 8dae906def9a84b4da78b6129d071915, type: 3}
-  - {fileID: 21300000, guid: a2c985cdc30e2ca43aa24cc277478ec1, type: 3}
+  - {fileID: 21300000, guid: dde4f8f6fc156c6449c54f85594653c4, type: 3}
+  - {fileID: -1819934236114173191, guid: 9a7cb8a45b5590043bd00b39b9cf37af, type: 3}
+  - {fileID: 1384624794490508734, guid: 9472d6a7ee9026c4aaab6c9657c81d94, type: 3}
+  - {fileID: 5077650262128705958, guid: 1297c3756318df044a83126bfc5d6a80, type: 3}
+  - {fileID: 1977386884844417939, guid: 6717b38088af2464cbfbf61a8ba5ab37, type: 3}
+  - {fileID: 21300000, guid: f7f128bea7c26ae4abe998d3549810b4, type: 3}
+  - {fileID: 21300000, guid: 378b3ec65ebb07048a26f2939bf5ff98, type: 3}
+  - {fileID: 21300000, guid: f6bedee4c0fbf7e45a2ac6e12447e888, type: 3}
   - {fileID: 0}
-  - {fileID: 21300000, guid: 6356b2ba0b236df4498faf018d0748a6, type: 3}
   - {fileID: 0}
-  - {fileID: 0}
-  faceOffset: {x: 6, y: -90, z: 0}
+  faceOffset: {x: -8, y: 104, z: 0}
   eyesOffset: {x: 0, y: 0, z: 0}
   mouthOffset: {x: 0, y: 0, z: 0}
   spoilage: 1
