@@ -1,6 +1,6 @@
 {
   "Intro": [
-    "This place is quite gloomy. This could be a Spoilage hotspot, if not treated *personally* by yours truly.",
+    "This place is quite gloomy. This could be a Spoilage hotspot, if not treated <i>personally</i> by yours truly.",
     "Worry not, I am Doctor Octavian. I have studied this disease longer than you could imagine.",
     "Two years.",
     "Use these happy pills I developed in your food, they will help combat the negativity which causes Spoilage.",
@@ -13,6 +13,6 @@
     "Wrong, wrong, wrong! It's all so horrible. Are you trying to make people spoil? You should have just used my pills instead."
   ],
   "Reject": [
-    "You dare to diagnose me with Spoilage? A modern doctor full of medical knowledge? Let's see who Svetka will trust when I declare *you* to be the spoiled one. She will certainly listen to me!"
+    "You dare to diagnose me with Spoilage? A modern doctor full of medical knowledge? Let's see who Svetka will trust when I declare <i>you</i> to be the spoiled one. She will certainly listen to me!"
   ]
 }
