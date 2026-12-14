@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using UnityEngine;
 
 public enum FoodState
 {
@@ -44,6 +43,21 @@ public abstract class Station : Placeable, ITemporalTile
         }
 
         return _cookedFood;
+    }
+
+    protected void TriggerPlacementSpoilage()
+    {
+        switch (Data.StationCategory)
+        {
+            case StationCategory.Grill:
+            case StationCategory.Pot:
+            case StationCategory.Oven:
+                SpoilageTriggerManager.Trigger(SpoilageCategory.TEMPERATURE);
+                break;
+            case StationCategory.Blender:
+                SpoilageTriggerManager.Trigger(SpoilageCategory.DISTRESS);
+                break;
+        }
     }
 
     protected void PlayStationSFX(StationSound sound)

@@ -24,10 +24,7 @@ public class ManualStation : Station
         _ui.AddIngredient(food);
         _overcook = false;
 
-        if (_ingredients.Count == 0 && Data.Overcook)
-        {
-            SpoilageTriggerManager.Trigger(SpoilageCategory.TEMPERATURE);
-        }
+        TriggerPlacementSpoilage();
 
         if (_ingredients.Count == 0 
             && _cookedFood == null 

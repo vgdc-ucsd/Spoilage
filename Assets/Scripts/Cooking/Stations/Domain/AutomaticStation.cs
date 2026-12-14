@@ -88,14 +88,7 @@ public class AutomaticStation : Station
         _timer = 0f;
         _overcook = false;
 
-        if (Data.StationCategory == StationCategory.Grill || Data.StationCategory == StationCategory.Pot)
-        {
-            SpoilageTriggerManager.Trigger(SpoilageCategory.TEMPERATURE);
-        }
-        if (Data.StationCategory == StationCategory.Blender)
-        {
-            SpoilageTriggerManager.Trigger(SpoilageCategory.DISTRESS);
-        }
+        TriggerPlacementSpoilage();
 
         if (_ingredients.Count == 0 
             && _cookedFood == null 
