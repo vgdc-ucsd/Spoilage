@@ -10,7 +10,6 @@ public class Customer : MonoBehaviour
     public CustomerMovement Movement => _movement;
     public CustomerDialogue Dialogue => _dialogue;
 
-    private PlayerData Player => SaveManager.Instance.Player;
     private CustomerDialogue _dialogue;
     private float _patience;
     private bool _timerActive;
@@ -21,17 +20,8 @@ public class Customer : MonoBehaviour
     [SerializeField] private CustomerMovement _movement;
     [SerializeField] private TimerUI _patienceTimer;
 
-    private const string SK_PROPHET = "Prophet";
-    private const string SK_BILLMAN = "Billman";
-    private const string SK_SISTER = "Unlucky Twin Girl";
-    private const string SK_PALE = "Pale Spoiled";
-    private const string SK_DRUNK = "Drunk";
-    private const string SK_WIDOW = "Suspicious Widow";
-    private const string SK_DOCTOR = "Doctor";
-    private const string SK_VIOLENT = "Violent Spoiled";
-    private const string SK_DEFEATED = "Defeated Spoiled";
-    private const string SK_FAMISHED = "Famished Spoiled";
-    private const string SK_EXECUTOR = "Executor";
+    private const string DEFAULT_TENDRILS_PATH =
+        "Art/Customers/Spoilage/Fully Spoiled/spoilageSymptoms_fullySpoiled_tendrils_spritesheet";
 
     private const float MAX_PATIENCE = 30f;
     private const float PATIENCE_HALF = 0.5f;
@@ -74,92 +64,7 @@ public class Customer : MonoBehaviour
             }
         }
 
-        if (customerData.tier == CustomerData.Tier.None)
-        {
-            if (customerData.spoilage == CustomerData.Spoilage.STAGE_I)
-            {
-                customerData.spoilageSymptom.AssignCustomer(transform.gameObject);
-                customerData.spoilageSymptom.Register();
-            }
-            else if (customerData.spoilage == CustomerData.Spoilage.STAGE_II)
-            {
-                SetSprite(gameObject, "Sprites/SPOILAGE/SPOILAGE_BACK_1",
-                    customerData.sprites[(int) CustomerData.Indexes.TENDRILS_1]);
-
-                SetSprite(gameObject, "Sprites/SPOILAGE/SPOILAGE_BACK_2",
-                    customerData.sprites[(int) CustomerData.Indexes.TENDRILS_2]);
-
-                GetComponent<CustomerAnimation>().StartSpoilageAnim();
-            }
-        }
-        else // Key or semi-key
-        {
-            switch (customerData.id)
-            {
-                case SK_PROPHET:
-                    // Unknown if special behavior is needed
-                    break;
-                case SK_BILLMAN:
-                    applySpoilageOnDay(24);
-                    break;
-                case SK_SISTER:
-                    applySpoilageOnDay(22);
-                    break;
-                case SK_DRUNK:
-                    applySpoilageOnDay(18);
-                    break;
-                case SK_WIDOW:
-                    // Discrepancy between spreadsheet and coggle, spreadsheet
-                    // says widow should start and end with stage I spoilage,
-                    // coggle says she should transition from unspoiled --> stage I on day 14
-                    applySpoilageOnDay(0);
-                    // applySpoilageOnDay(p, 14);
-                    break;
-                case SK_DOCTOR:
-                    // if day < 21 assign customer to spoilage
-                    // else load and apply special sprites
-                    if (Player.Day < 21 && customerData.spoilage == CustomerData.Spoilage.UNSPOILED)
-                    {
-                        ClearSymptom();
-                    }
-                    else if (Player.Day < 21)
-                    {
-                        if (customerData.spoilageSymptom == null)
-                        {
-                            customerData.spoilageSymptom = CustomerManager.GenerateSymptom();
-                        }
-                        customerData.spoilageSymptom.AssignCustomer(transform.gameObject);
-                        customerData.spoilageSymptom.Register();
-                    } else
-                    {
-                        if (customerData.spoilageSymptom != null)
-                        {
-                            customerData.spoilageSymptom.DeleteSymptom();
-                        }
-                        customerData.spoilageSymptom = null;
-
-                        customerData.spoilage = CustomerData.Spoilage.STAGE_II;
-
-                        // Apply stage II spoilage sprites
-                        Sprite spoiledBase = Resources.Load<Sprite>("Art/Customers/Spoilage/Fully Spoiled/spoilageSymptoms_fullySpoiled_body1");
-                        Sprite[] tendrils = Resources.LoadAll<Sprite>("Art/Customers/Spoilage/Fully Spoiled/spoilageSymptoms_fullySpoiled_tendrils_spritesheet");
-
-                        SetSprite(gameObject, "Sprites/BODY", spoiledBase);
-                        SetSprite(gameObject, "Sprites/SPOILAGE/SPOILAGE_BACK_1", tendrils[0]);
-                        SetSprite(gameObject, "Sprites/SPOILAGE/SPOILAGE_BACK_2", tendrils[1]);
-                        goto case SK_EXECUTOR;
-                    }
-                    break;
-
-                case SK_PALE:
-                case SK_VIOLENT:
-                case SK_DEFEATED:
-                case SK_FAMISHED:
-                case SK_EXECUTOR:
-                    GetComponent<CustomerAnimation>().StartSpoilageAnim();
-                    break;
-            }
-        }
+        ApplySpoilageStage();
 
         SetAnchoredPosition("Sprites/FACIAL_FEATURES", customerData.faceOffset);
         SetAnchoredPosition("Sprites/FACIAL_FEATURES/MOUTH_OPEN", customerData.mouthOffset);
@@ -174,28 +79,51 @@ public class Customer : MonoBehaviour
         SetAnchoredPosition("Sprites/SPOILAGE", customerData.faceOffset);
     }
 
-    private void applySpoilageOnDay(int day)
+    private void ApplySpoilageStage()
     {
-        if (customerData.spoilage == CustomerData.Spoilage.UNSPOILED)
+        switch (customerData.spoilage)
         {
-            ClearSymptom();
-            return;
+            case CustomerData.Spoilage.STAGE_I:
+                ApplyStageISymptom();
+                break;
+            case CustomerData.Spoilage.STAGE_II:
+                ClearSymptom();
+                ApplyStageIIEffect();
+                break;
+            default:
+                ClearSymptom();
+                break;
+        }
+    }
+
+    private void ApplyStageISymptom()
+    {
+        if (customerData.spoilageSymptom == null)
+        {
+            customerData.spoilageSymptom = CustomerManager.GenerateSymptom();
+        }
+        customerData.spoilageSymptom.AssignCustomer(gameObject);
+        customerData.spoilageSymptom.Register();
+    }
+
+    private void ApplyStageIIEffect()
+    {
+        Sprite tendril1 = customerData.sprites[(int) CustomerData.Indexes.TENDRILS_1];
+        Sprite tendril2 = customerData.sprites[(int) CustomerData.Indexes.TENDRILS_2];
+
+        if (tendril1 == null || tendril2 == null)
+        {
+            Sprite[] defaultTendrils = Resources.LoadAll<Sprite>(DEFAULT_TENDRILS_PATH);
+            if (defaultTendrils.Length >= 2)
+            {
+                tendril1 = defaultTendrils[0];
+                tendril2 = defaultTendrils[1];
+            }
         }
 
-        if (Player.Day >= day)
-        {
-            if (customerData.spoilageSymptom == null)
-            {
-                customerData.spoilageSymptom = CustomerManager.GenerateSymptom();
-            }
-            customerData.spoilageSymptom.AssignCustomer(transform.gameObject);
-            customerData.spoilageSymptom.Register();
-            customerData.spoilage = CustomerData.Spoilage.STAGE_I;
-        }
-        else
-        {
-            ClearSymptom();
-        }
+        SetSprite(gameObject, "Sprites/SPOILAGE/SPOILAGE_BACK_1", tendril1);
+        SetSprite(gameObject, "Sprites/SPOILAGE/SPOILAGE_BACK_2", tendril2);
+        GetComponent<CustomerAnimation>().StartSpoilageAnim();
     }
 
     private void ClearSymptom()

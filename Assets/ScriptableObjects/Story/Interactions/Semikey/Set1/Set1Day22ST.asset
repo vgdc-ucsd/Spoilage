@@ -16,7 +16,7 @@ MonoBehaviour:
   _data:
     _beginInteraction: []
     _middleInteraction:
-    - _customer: {fileID: 11400000, guid: 966fce6459bbcae4a856fa7100582f01, type: 2}
+    - _customer: {fileID: 11400000, guid: 740a9ca8e47779c48a646230a2bfe90b, type: 2}
       _conversationJson: {fileID: 4900000, guid: 10e4055a98eac6547a66e2516f65eaf3, type: 3}
     - _customer: {fileID: 11400000, guid: 6a6cec3d6941b7a4abd44f2083b65df6, type: 2}
       _conversationJson: {fileID: 4900000, guid: 65f85ced3dff9b9439f0dfcd73214f23, type: 3}

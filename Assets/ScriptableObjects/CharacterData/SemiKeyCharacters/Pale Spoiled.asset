@@ -32,7 +32,7 @@ MonoBehaviour:
   faceOffset: {x: 0, y: 0, z: 0}
   eyesOffset: {x: 0, y: 0, z: 0}
   mouthOffset: {x: 0, y: 0, z: 0}
-  spoilage: 0
+  spoilage: 2
   spoilageSymptom: {fileID: 0}
   patience: 0
   orders: []
