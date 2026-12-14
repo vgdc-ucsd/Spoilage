@@ -87,7 +87,7 @@ public class CustomerOrderDatabase : Singleton<CustomerOrderDatabase>
     public void GenerateCustomerOrder(CustomerData customerData)
     {
         List<Recipe> unlockedRecipes = ProgressionManager.Instance.RecipesUnlocked;
-        int dishCount = PickDishCount(_saveManager.Player.Day);
+        int dishCount = 1;
 
         for (int i = 0; i < dishCount; i++)
         {

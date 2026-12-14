@@ -208,12 +208,10 @@ public class CustomerManager : Singleton<CustomerManager>
         // Customer order
         CustomerOrderDatabase customerOrderDatabase = CustomerOrderDatabase.Instance;
 
-        int orderCount = customerOrderDatabase.PickDishCount(0.5f); // TODO: Get actual game progress.
-
-        for (int i = 0; i < orderCount; i++)
-        {
-            customerOrderDatabase.GenerateCustomerOrder(newData);
-        }
+        // GenerateCustomerOrder already picks how many dishes to add (based on the day),
+        // so call it once. Looping over another PickDishCount here stacked the two
+        // rolls and gave random customers extra hidden dishes they never ask for.
+        customerOrderDatabase.GenerateCustomerOrder(newData);
 
         return newData;
     }

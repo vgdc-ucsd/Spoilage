@@ -112,6 +112,11 @@ public class CustomerLineManager : Singleton<CustomerLineManager>
                 {
                     CustomerOrderDatabase.Instance.GenerateCustomerOrder(customerData);
                 }
+
+                if (customerData.orders.Count > 1)
+                {
+                    customerData.orders.RemoveRange(1, customerData.orders.Count - 1);
+                }
             }
         }
         else
