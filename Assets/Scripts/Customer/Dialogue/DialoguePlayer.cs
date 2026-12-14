@@ -21,6 +21,7 @@ public class DialoguePlayer : MonoBehaviour
     public void PlayDialogue(List<string> dialogue, Action callback)
     {
         StopAllCoroutines();
+        _callback = null;
         ClearDialogue();
         _callback = callback;
         StartCoroutine(BubbleDialogue(dialogue));
