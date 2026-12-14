@@ -34,6 +34,7 @@ public class StationUI : PlaceableUI
 
         if (_station.Data.Stack)
         {
+            placeable.UI.gameObject.SetActive(true);
             placeable.UI.transform.SetParent(transform);
             placeable.UI.transform.localPosition = Vector3.zero;
             if (placeable.UI is FoodUI foodUI) foodUI.ShowTimer(false);
