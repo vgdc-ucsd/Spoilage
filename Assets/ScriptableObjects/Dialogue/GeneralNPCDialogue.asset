@@ -175,7 +175,7 @@ MonoBehaviour:
     Route: 0
   - DialogueFile: {fileID: 4900000, guid: 930f027d92885b045b0261c72b543cff, type: 3}
     Spoilage: 2
-    Appearence: 2
+    Appearence: 0
     Route: 0
   - DialogueFile: {fileID: 4900000, guid: eaea7a79fca4b50498dbd533d10a8f99, type: 3}
     Spoilage: 0
