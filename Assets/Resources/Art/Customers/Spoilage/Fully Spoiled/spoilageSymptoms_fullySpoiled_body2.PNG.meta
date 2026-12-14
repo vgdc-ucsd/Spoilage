@@ -125,12 +125,12 @@ TextureImporter:
       name: spoilageSymptoms_fullySpoiled_body2_0
       rect:
         serializedVersion: 2
-        x: 96
+        x: 0
         y: 0
-        width: 732
-        height: 1016
+        width: 920
+        height: 1240
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -139,72 +139,6 @@ TextureImporter:
       bones: []
       spriteID: 8d5e3d2bfb0add0b0800000000000000
       internalID: -5702224807981750824
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spoilageSymptoms_fullySpoiled_body2_1
-      rect:
-        serializedVersion: 2
-        x: 804
-        y: 565
-        width: 26
-        height: 19
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 24b729c7571aa5650800000000000000
-      internalID: 6222463361138981698
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spoilageSymptoms_fullySpoiled_body2_2
-      rect:
-        serializedVersion: 2
-        x: 832
-        y: 552
-        width: 17
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7952251aa8ec3b580800000000000000
-      internalID: -8812472951026604649
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spoilageSymptoms_fullySpoiled_body2_3
-      rect:
-        serializedVersion: 2
-        x: 76
-        y: 237
-        width: 32
-        height: 24
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 73d4aed63cc021850800000000000000
-      internalID: 6346148858420677943
       vertices: []
       indices: 
       edges: []
@@ -224,9 +158,6 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       spoilageSymptoms_fullySpoiled_body2_0: -5702224807981750824
-      spoilageSymptoms_fullySpoiled_body2_1: 6222463361138981698
-      spoilageSymptoms_fullySpoiled_body2_2: -8812472951026604649
-      spoilageSymptoms_fullySpoiled_body2_3: 6346148858420677943
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
