@@ -1321,6 +1321,7 @@ GameObject:
   - component: {fileID: 407889157}
   - component: {fileID: 407889156}
   - component: {fileID: 407889158}
+  - component: {fileID: 407889159}
   m_Layer: 5
   m_Name: Background
   m_TagString: Untagged
@@ -1409,6 +1410,23 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!114 &407889159
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 407889154}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6cdcebc9916c4b01a16b78dc591f407e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _restaurant: {fileID: 407889156}
+  _stage0: {fileID: 21300000, guid: 323128816b847a74fb100de592af0ba3, type: 3}
+  _stage1: {fileID: 21300000, guid: f29179bf585b0294bbb0eb55b3c5bc7c, type: 3}
+  _stage2: {fileID: 21300000, guid: c5a83a8ff04a2b948b73e006acbb1e84, type: 3}
+  _stage3: {fileID: 21300000, guid: 3a1d4443c2770504f84602cf0ffcf7a8, type: 3}
 --- !u!114 &413555667 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2452613108833915716, guid: 7b115c6ea69d02a48bcbb6b7be9b81ef, type: 3}
