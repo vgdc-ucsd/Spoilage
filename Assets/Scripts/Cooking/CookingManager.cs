@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 public class CookingManager : Singleton<CookingManager>
 {
     [SerializeField] private IngredientData _slopData;
+    private const float REWARD_SCALE = 2f;
     private PlatingTile _platingTile;
     private List<ITemporalTile> _tiles = new List<ITemporalTile>();
 
@@ -91,7 +92,7 @@ public class CookingManager : Singleton<CookingManager>
                 
                 float streakRewardMult = HandleStreakRewardMult();
                 float customerTip = HandleTipReward(customer.customerData.patience);
-                SaveManager.Instance.Player.DayData.Profits += Mathf.FloorToInt(foodMatch.reward * QualityRewardMult(food) * streakRewardMult);
+                SaveManager.Instance.Player.DayData.Profits += Mathf.FloorToInt(foodMatch.reward * QualityRewardMult(food) * streakRewardMult * REWARD_SCALE);
                 
                 SaveManager.Instance.Player.DayData.CustomersServed++;
 
@@ -229,7 +230,7 @@ public class CookingManager : Singleton<CookingManager>
             SaveManager.Instance.Player.Reputation += 1;
             SaveManager.Instance.Player.DayData.Streak++;
             float streakRewardMult = HandleStreakRewardMult();
-            SaveManager.Instance.Player.DayData.Profits += Mathf.FloorToInt(foodMatch.reward * QualityRewardMult(food) * streakRewardMult);
+            SaveManager.Instance.Player.DayData.Profits += Mathf.FloorToInt(foodMatch.reward * QualityRewardMult(food) * streakRewardMult * REWARD_SCALE);
             SaveManager.Instance.Player.DayData.CustomersServed++;
 
             if (itemMatch != null)
