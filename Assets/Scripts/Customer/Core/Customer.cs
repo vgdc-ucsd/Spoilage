@@ -83,11 +83,11 @@ public class Customer : MonoBehaviour
             }
             else if (customerData.spoilage == CustomerData.Spoilage.STAGE_II)
             {
-                transform.Find("Sprites/SPOILAGE/SPOILAGE_BACK_1").GetComponent<SpriteRenderer>().sprite =
-                    customerData.sprites[(int) CustomerData.Indexes.TENDRILS_1];
+                SetSprite(gameObject, "Sprites/SPOILAGE/SPOILAGE_BACK_1",
+                    customerData.sprites[(int) CustomerData.Indexes.TENDRILS_1]);
 
-                transform.Find("Sprites/SPOILAGE/SPOILAGE_BACK_2").GetComponent<SpriteRenderer>().sprite =
-                    customerData.sprites[(int) CustomerData.Indexes.TENDRILS_2];
+                SetSprite(gameObject, "Sprites/SPOILAGE/SPOILAGE_BACK_2",
+                    customerData.sprites[(int) CustomerData.Indexes.TENDRILS_2]);
 
                 GetComponent<CustomerAnimation>().StartSpoilageAnim();
             }
@@ -144,10 +144,9 @@ public class Customer : MonoBehaviour
                         Sprite spoiledBase = Resources.Load<Sprite>("Art/Customers/Spoilage/Fully Spoiled/spoilageSymptoms_fullySpoiled_body1");
                         Sprite[] tendrils = Resources.LoadAll<Sprite>("Art/Customers/Spoilage/Fully Spoiled/spoilageSymptoms_fullySpoiled_tendrils_spritesheet");
 
-                        transform.Find("Sprites/BODY").GetComponent<SpriteRenderer>().sprite = spoiledBase;
-
-                        transform.Find("Sprites/SPOILAGE/SPOILAGE_BACK_1").GetComponent<SpriteRenderer>().sprite = tendrils[0];
-                        transform.Find("Sprites/SPOILAGE/SPOILAGE_BACK_2").GetComponent<SpriteRenderer>().sprite = tendrils[1];
+                        SetSprite(gameObject, "Sprites/BODY", spoiledBase);
+                        SetSprite(gameObject, "Sprites/SPOILAGE/SPOILAGE_BACK_1", tendrils[0]);
+                        SetSprite(gameObject, "Sprites/SPOILAGE/SPOILAGE_BACK_2", tendrils[1]);
                         goto case SK_EXECUTOR;
                     }
                     break;
