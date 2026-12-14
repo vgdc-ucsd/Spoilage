@@ -7,6 +7,7 @@ public class AutomaticStation : Station
     private float _timer = 0f;
     private AutomaticStationUI _ui;
     private const float BASE_COOK_TIME = 5f;
+    private const float AUTO_PREP_TIME_MULTIPLIER = 0.5f;
     private IngredientData _lastCookedData;
     private int _repeatRecipeStreak;
     private int _differentRecipeStreak;
@@ -152,12 +153,15 @@ public class AutomaticStation : Station
 
                 return cookTime;
             case StationCategory.CuttingBoard:
+                cookTime = BASE_COOK_TIME * AUTO_PREP_TIME_MULTIPLIER;
                 if (ProgressionManager.Instance.Purchased.Contains(UpgradeID.CuttingBoardSpeed))
                 {
                     if (IsRepeatRecipe())
-                        return BASE_COOK_TIME * Mathf.Max(0.5f, 1f - (_repeatRecipeStreak * 0.1f));
+                        cookTime *= Mathf.Max(0.5f, 1f - (_repeatRecipeStreak * 0.1f));
                 }
-                break;
+                return cookTime;
+            case StationCategory.Blender:
+                return BASE_COOK_TIME * AUTO_PREP_TIME_MULTIPLIER;
             default:
                 break;
         }
