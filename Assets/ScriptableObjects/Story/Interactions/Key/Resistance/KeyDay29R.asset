@@ -22,6 +22,6 @@ MonoBehaviour:
     - _customer: {fileID: 11400000, guid: 4ad41d7fbe4dec34f998c66b7ccf7676, type: 2}
       _conversationJson: {fileID: 4900000, guid: 91e5923b4f283c342bd4467a5b819dd1, type: 3}
     _ending: {fileID: 0}
-  _noBranch: {fileID: 0}
+  _noBranch: {fileID: 11400000, guid: 5b8182a45ea5f6a429772cc803884914, type: 2}
   _branch: {fileID: 0}
   _id: 20
