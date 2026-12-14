@@ -419,24 +419,6 @@ public class CustomerManager : Singleton<CustomerManager>
             tendrilSprites.FirstOrDefault(s => s.name.EndsWith("_0"));
         newData.sprites[(int)CustomerData.Indexes.TENDRILS_2] =
             tendrilSprites.FirstOrDefault(s => s.name.EndsWith("_1"));
-
-        // Customer order
-        CustomerOrderDatabase customerOrderDatabase = CustomerOrderDatabase.Instance;
-        customerOrderDatabase.GenerateCustomerOrder(newData);
-
-        // int orderCount = customerOrderDatabase.PickDishCount(0.5f); // TODO: Get actual game progress.
-
-        // for (int i = 0; i < orderCount; i++)
-        // {
-        //     Recipe order = customerOrderDatabase.GenerateCustomerOrder();
-
-        //     if (order != null)
-        //     {
-        //         newData.orders.Add(order);
-        //     }
-        // }
-
-        // return newData;
     }
 
     public static AbstractSpoilageSymptom GenerateSymptom()

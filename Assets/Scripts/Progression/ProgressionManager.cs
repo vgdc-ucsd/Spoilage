@@ -109,7 +109,7 @@ public class ProgressionManager : Singleton<ProgressionManager>
             case UpgradeType.Station:
                 SaveManager.Instance.Player.PendingStation = upgrade.Name;
                 SaveManager.Instance.Player.StationsUnlocked.Add(upgrade.Name);
-                RecipeManager.Instance.DiscoverRecipes();
+                _recipesUnlocked = RecipeManager.Instance.DiscoverRecipes();
                 break;
             case UpgradeType.Ingredient:
                 ShopPool.Add(id);

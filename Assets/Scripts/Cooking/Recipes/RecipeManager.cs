@@ -216,7 +216,8 @@ public class RecipeManager : Singleton<RecipeManager>
         // INGREDIENT CHECK: Go through each ingredient until reaching base case
         foreach (RecipeRequirement ingredient in recipe.requiredIngredients)
         {
-            if (!CheckPlayerCanMakeRecipe(allRecipes.allRecipes[ingredient.id]))
+            Recipe requirement = allRecipes.allRecipes.FirstOrDefault(r => r.name == ingredient.name);
+            if (requirement == null || !CheckPlayerCanMakeRecipe(requirement))
             {
                 result = false;
             }
