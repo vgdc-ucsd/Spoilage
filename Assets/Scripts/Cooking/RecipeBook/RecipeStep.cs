@@ -18,11 +18,11 @@ public class RecipeStep : MonoBehaviour
     {        
         _stepName.text = $"Step {num}";
         _result.sprite = IngredientLookup.Get(step.name).NormalSprite;
-        _ingredientA.sprite = IngredientLookup.Get(step.requiredIngredients[0].name).NormalSprite;
+        _ingredientA.sprite = IngredientSprite(step, 0);
         
         if (step.requiredIngredients.Length >= 2)
         {
-            _ingredientB.sprite = IngredientLookup.Get(step.requiredIngredients[1].name).NormalSprite;
+            _ingredientB.sprite = IngredientSprite(step, 1);
             _ingredientB.gameObject.SetActive(true);
             _operationB.SetActive(true);
         }
@@ -34,7 +34,7 @@ public class RecipeStep : MonoBehaviour
 
         if (step.requiredIngredients.Length >= 3)
         {
-            _ingredientC.sprite = IngredientLookup.Get(step.requiredIngredients[2].name).NormalSprite;
+            _ingredientC.sprite = IngredientSprite(step, 2);
             _ingredientC.gameObject.SetActive(true);
             _operationC.SetActive(true);
         }
@@ -55,5 +55,12 @@ public class RecipeStep : MonoBehaviour
             _station.gameObject.SetActive(false);
             _operationStation.SetActive(false);
         }
+    }
+
+    private static Sprite IngredientSprite(Recipe step, int index)
+    {
+        IngredientData ingredient = IngredientLookup.Get(step.requiredIngredients[index].name);
+        if (step.spoiled && ingredient.SpoiledSprite != null) return ingredient.SpoiledSprite;
+        return ingredient.NormalSprite;
     }
 }
