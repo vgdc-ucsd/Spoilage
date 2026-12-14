@@ -83,9 +83,17 @@ public class SetupManager : Singleton<SetupManager>
             {
                 StationData stationData = StationLookup.Instance.NameToData(player.KitchenStations[i]);
                 Station station = stationData == null ? null : StationFactory.Instance.CreateStation(stationData, ui.transform);
-                // TODO
-                // Item item;
-                ui.Init(station, null);
+                Item item = null;
+                if (station == null && i < player.KitchenItems.Count && !string.IsNullOrEmpty(player.KitchenItems[i]))
+                {
+                    ItemData itemData = ItemManager.Instance.FindItem(player.KitchenItems[i]);
+                    if (itemData != null)
+                    {
+                        item = new Item(itemData);
+                        item.SetUI(PlaceableUIFactory.Instance.Generate(itemData, ui.transform));
+                    }
+                }
+                ui.Init(station, item);
             }
         }
 
@@ -185,7 +193,7 @@ public class SetupManager : Singleton<SetupManager>
             }
             else if (placeable is Item item)
             {
-                // TODO
+                itemStr = item.Data.ID;
             }
 
             kitchenStations.Add(stationStr);

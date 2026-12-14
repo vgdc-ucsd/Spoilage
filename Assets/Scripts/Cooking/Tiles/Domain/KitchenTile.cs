@@ -13,6 +13,7 @@ public class KitchenTile : ITemporalTile
     {
         _ui = ui;
         if (station != null) Place(station);
+        else if (item != null) Place(item);
     }
 
     public void Process(float dt)

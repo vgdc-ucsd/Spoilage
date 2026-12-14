@@ -14,7 +14,7 @@ public class ItemManager : Singleton<ItemManager>
         }
     }
 
-    private ItemData FindItem(string id)
+    public ItemData FindItem(string id)
     {
         return _items.Find(item => item.ID == id);
     }
